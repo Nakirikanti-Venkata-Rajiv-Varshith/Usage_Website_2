@@ -1,0 +1,15 @@
+1.
+ I made a new decison of yah that my app is using csv
+ so it will eventually become big so i decided to app a count variable in "data_logger.js"
+ that every time after start it becomes zero after count reach 2000 it will remove all
+ csv data leaving latest 1000 lines only
+
+2. 
+I used sklearn Linear Regression model which caused lot of ram usage so i decide to
+write down the logic used for Linear regression model and remove the sklearn
+Reason:- its like using Bazooka to kill an ant
+
+3. 
+Made the server to show every 5 sec istead of 2 sec so it makes more sense and
+less storage utility and less cpu utility
+                
