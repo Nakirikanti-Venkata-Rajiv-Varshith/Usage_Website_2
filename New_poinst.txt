@@ -12,4 +12,34 @@ Reason:- its like using Bazooka to kill an ant
 3. 
 Made the server to show every 5 sec istead of 2 sec so it makes more sense and
 less storage utility and less cpu utility
-                
+
+4. Dockerfile Multi-Stage Build
+
+The Fix: Adjusted the COPY command to account for the sub-folder structure.
+Logic: Since the React code was inside /client, we had to specifically grab the build from /app/client/dist 
+and move it to the root so the backend could see it.
+Command: COPY --from=builder /app/client/dist ./dist
+
+
+5. "Cannot GET /"
+If the dashboard ever shows "Cannot GET /" in the future, 
+it almost always means the dist folder didn't make it into the build. 
+Always check that npm run build finishes successfully in your Docker logs!
+
+
+6. Express 5 & Routing Fixes (The Crash Loop)
+
+The Problem: Express v5 is stricter with URL patterns. Using * or /*splat caused a PathError 
+that crashed the container instantly.
+
+The Fix: Implemented a Regular Expression (Regex) catch-all route.
+
+Code: app.get(/^(?!\/api).+/, ...) — This tells the server: "If it's not an API call,
+ serve the React frontend."
+
+7. 🚀 The "Daily" Maintenance Commands
+
+Start Dashboard:- sudo docker run -d --privileged -p 3001:3001 --name dashboard-container usage-dashboard:latest
+Check Health:- sudo docker logs dashboard-container
+See Resource Usage:- sudo docker stats
+Clean Up Space:- sudo docker image prune

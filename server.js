@@ -1,7 +1,6 @@
 'use strict';
 
   // Usage_Website — Express API Server
- 
 
 const express = require('express');
 const cors    = require('cors');
@@ -160,13 +159,19 @@ app.get('/api/predict', (req, res) => {
 
 
 //  Serve built React app 
+const staticPath = path.join(__dirname, 'dist');
+app.use(express.static(staticPath));
 
-const distPath = path.join(__dirname, 'client', 'dist', 'index.html');
-app.use(express.static(path.join(__dirname, 'client', 'dist')));
-app.get('/*splat', (req, res) => {
-  if (fs.existsSync(distPath)) res.sendFile(distPath);
+// 2. The "Catch-all" - must be AFTER API routes
+// This syntax is safe for Express 5
+app.get(/^(?!\/api).+/, (req, res) => {
+  const indexFile = path.join(staticPath, 'index.html');
+  if (fs.existsSync(indexFile)) {
+    res.sendFile(indexFile);
+  } else {
+    res.status(404).send('Frontend build (dist) not found. Build may have failed.');
+  }
 });
-
 
                                       //  Starting Server
 app.listen(PORT, () => {
